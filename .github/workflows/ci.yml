@@ -40,6 +40,14 @@ jobs:
           python-version: "3.12"
           cache: pip
       - run: python -m pip install -r requirements.txt
+      # insightface 2.x depends on plain `onnxruntime`, so on Windows pip
+      # installs it next to onnxruntime-directml. START.bat repairs that on
+      # first run; do the same here so CI checks what a user actually gets.
+      - name: Keep only the DirectML build (Windows, as START.bat does)
+        if: runner.os == 'Windows'
+        run: |
+          python -m pip uninstall -y onnxruntime onnxruntime-directml
+          python -m pip install onnxruntime-directml
       - name: Imports and system check
         run: |
           python -c "import numpy, cv2, onnxruntime, insightface, fastapi; print(onnxruntime.get_available_providers())"

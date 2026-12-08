@@ -408,8 +408,12 @@ The models run through ONNX Runtime on whatever the machine offers:
 DirectML is the Windows default because it needs no CUDA toolkit, no cuDNN and
 no extra driver — it runs on any Direct3D 12 GPU, which covers essentially
 every Windows machine of the last decade. `requirements.txt` installs
-`onnxruntime-directml` on Windows and plain `onnxruntime` elsewhere, so this
-happens on its own.
+`onnxruntime-directml` on Windows and plain `onnxruntime` elsewhere. Because
+`insightface` also pulls in plain `onnxruntime`, a Windows install ends up with
+both, and the CPU build tends to win. `START.bat` fixes this on its own the first
+time it runs; if you installed by hand, run
+`.venv\Scripts\python -m pip uninstall -y onnxruntime onnxruntime-directml`
+and then `.venv\Scripts\python -m pip install onnxruntime-directml`.
 
 **The status bar names the backend in use.** If it says `CPU` on a machine with
 a graphics card, the GPU was not picked up — worth checking before blaming the

@@ -16,6 +16,9 @@ insightface>=0.7.3        # SCRFD detector + ArcFace recogniser (buffalo_l)
 # cuDNN and no driver install beyond the one already there. That matters for
 # something people install by double-clicking a file.
 #
+# insightface itself depends on plain `onnxruntime`, so on Windows pip installs
+# both builds; START.bat removes the CPU one on first run (see README).
+#
 # NVIDIA owners who want CUDA instead can swap in `onnxruntime-gpu`; the app
 # detects and prefers CUDA automatically when it is present.
 onnxruntime-directml>=1.16 ; sys_platform == "win32"
