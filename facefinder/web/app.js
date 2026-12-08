@@ -1,4 +1,4 @@
-/* in kie ?  —  front-end logic.  designed & built by MR_hooosh
+/* Who's this?  —  front-end logic.  designed & built by MR_hooosh
    No framework, no build step, no network calls. */
 'use strict';
 
@@ -767,13 +767,13 @@ $('#zipBtn').addEventListener('click', async () => {
   try {
     const r = await fetch('/api/export/zip', {
       method: 'POST', headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ photo_ids: ids, name: 'in-kie-selection' }),
+      body: JSON.stringify({ photo_ids: ids, name: 'whos-this-selection' }),
     });
     if (!r.ok) throw new Error('export failed');
     const blob = await r.blob();
     const a = document.createElement('a');
     a.href = URL.createObjectURL(blob);
-    a.download = 'in-kie-selection.zip';
+    a.download = 'whos-this-selection.zip';
     a.click();
     URL.revokeObjectURL(a.href);
     toast(`${ids.length} photos downloaded`);

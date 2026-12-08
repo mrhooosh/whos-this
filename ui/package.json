@@ -1,5 +1,5 @@
 {
-  "name": "in-kie-ui",
+  "name": "whos-this-ui",
   "private": true,
   "description": "Builds facefinder/web/glass.js — Glisse (Liquid Glass) for the plain-JS web UI. End users never need this: the built file is committed.",
   "type": "module",

@@ -1,5 +1,5 @@
 /*
- * Liquid Glass for in kie ? — built with Glisse.
+ * Liquid Glass for Who's this? — built with Glisse.
  *
  * The app itself is plain JavaScript that builds its DOM directly, so instead
  * of rewriting it in React this bridge brings Glisse to the elements it

@@ -13,7 +13,7 @@ import tempfile
 from pathlib import Path
 
 # Must happen before anything imports facefinder.config.
-_TMP = Path(tempfile.mkdtemp(prefix="inkie-test-"))
+_TMP = Path(tempfile.mkdtemp(prefix="whosthis-test-"))
 os.environ["FF_DATA_DIR"] = str(_TMP / "data")
 os.environ["FF_PERSONS_DIR"] = str(_TMP / "persons")
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))

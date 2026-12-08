@@ -24,7 +24,7 @@ from xml.sax.saxutils import escape
 
 log = logging.getLogger("facefinder.keywords")
 
-CREATOR = "in kie ? (FaceFinder)"
+CREATOR = "Who's this? (FaceFinder)"
 
 
 def sidecar_path(photo: str | Path) -> Path:

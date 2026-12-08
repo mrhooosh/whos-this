@@ -1,6 +1,6 @@
 @echo off
 REM ======================================================================
-REM   in kie ?   -   by MR_hooosh
+REM   Who's this?   -   by MR_hooosh
 REM   Double-click this file to start everything on Windows.
 REM
 REM   Written with CRLF line endings and a flat goto-based flow on purpose:
@@ -14,11 +14,11 @@ if "%FF_PORT%"=="" set "FF_PORT=8000"
 set "URL=http://127.0.0.1:%FF_PORT%"
 set "VENVPY=.venv\Scripts\python.exe"
 
-title in kie ?  -  by MR_hooosh
+title Who's this?  -  by MR_hooosh
 cls
 echo.
 echo      *---*
-echo     /  o  \      in kie ?
+echo     /  o  \      Who's this?
 echo    *-------*
 echo.
 echo     face search that runs entirely on your machine
@@ -47,7 +47,7 @@ goto after_install
 
 :install_via_download
 echo   winget not available - downloading from python.org...
-set "PYEXE=%TEMP%\in-kie-python.exe"
+set "PYEXE=%TEMP%\whos-this-python.exe"
 set "PYURL=https://www.python.org/ftp/python/3.12.8/python-3.12.8-amd64.exe"
 powershell -NoProfile -Command "try { Invoke-WebRequest -Uri '%PYURL%' -OutFile '%PYEXE%' -UseBasicParsing } catch { exit 1 }"
 if not exist "%PYEXE%" goto no_python
@@ -145,7 +145,7 @@ echo.
 start "" "%URL%"
 "%VENVPY%" -m uvicorn facefinder.server:app --host 127.0.0.1 --port %FF_PORT% --log-level warning
 echo.
-echo   in kie ? stopped.
+echo   Who's this? stopped.
 pause
 exit /b 0
 

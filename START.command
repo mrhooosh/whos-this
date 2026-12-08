@@ -1,6 +1,6 @@
 #!/bin/bash
 # ══════════════════════════════════════════════════════════════════════════
-#   in kie ?   —   by MR_hooosh
+#   Who's this?   —   by MR_hooosh
 #   Double-click this file to start everything.
 # ══════════════════════════════════════════════════════════════════════════
 cd "$(dirname "$0")" || exit 1
@@ -11,13 +11,13 @@ URL="http://127.0.0.1:$PORT"
 P='\033[38;5;141m'; C='\033[38;5;51m'; G='\033[38;5;77m'; Y='\033[38;5;221m'
 D='\033[2m'; B='\033[1m'; R='\033[0m'
 
-PIPLOG="${TMPDIR:-/tmp}/in-kie-install.log"
+PIPLOG="${TMPDIR:-/tmp}/whos-this-install.log"
 
 clear 2>/dev/null || true
 printf "${P}${B}"
 cat <<'ART'
    ●───●
-  ╱  ●  ╲     in kie ?
+  ╱  ●  ╲     Who's this?
  ●───────●
 ART
 printf "${R}${D}   face search that runs entirely on your machine${R}\n"
@@ -69,7 +69,7 @@ if [ -z "$PY" ]; then
     else
       PKG_URL="https://www.python.org/ftp/python/3.12.8/python-3.12.8-macos11.pkg"
     fi
-    PKG="/tmp/python-in-kie.pkg"
+    PKG="/tmp/python-whos-this.pkg"
     printf "${D}  Downloading from python.org…${R}\n"
     if ! curl -fL --progress-bar "$PKG_URL" -o "$PKG"; then
       printf "\n${Y}✗ Could not download Python.${R} Check the internet connection.\n"
@@ -253,6 +253,6 @@ printf "${C}▸${R} Starting${D} (first launch downloads the face models, ~280 M
   done
 ) &
 
-trap 'printf "\n${D}in kie ? stopped.${R}\n"; exit 0' INT TERM
+trap 'printf "\n${D}Who'\''s this? stopped.${R}\n"; exit 0' INT TERM
 exec ./.venv/bin/python -m uvicorn facefinder.server:app \
      --host 127.0.0.1 --port "$PORT" --log-level warning

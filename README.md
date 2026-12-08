@@ -1,4 +1,4 @@
-# in kie ?
+# Who's this?
 
 **by MR_hooosh**
 
@@ -113,7 +113,7 @@ frames. You get every photo they appear in, ranked, best match first.
 
 Every result starts ticked. Untick anything you don't want, then either
 **Download ZIP** or **Copy to folder…** to drop the originals into a client
-folder. Full resolution, untouched — in kie ? only ever reads your photos.
+folder. Full resolution, untouched — Who's this? only ever reads your photos.
 
 **People tab** — every time a folder is indexed (by you or by the folder
 watcher), everyone at the event is grouped into people automatically; *Regroup*
@@ -365,7 +365,7 @@ face engine is pinned to an older release and indexing is slower.
   than developing the sensor data — a full demosaic of 10,000 frames would
   take hours. Files that can't be read are counted as failed and skipped.
 - **Rotation** — EXIF orientation is honoured, so portrait frames work.
-- **Your originals are never modified.** in kie ? reads them and writes only
+- **Your originals are never modified.** Who's this? reads them and writes only
   to `data/` (its index, thumbnails and face crops, all inside
   `data/index.db`). Export copies files, never moves them. The one exception
   you opt into: *Write names as Lightroom keywords* adds `.xmp` sidecar files
@@ -473,4 +473,4 @@ paid work.
 
 ---
 
-<p align="center"><b>in kie ?</b> — designed &amp; built by <b>MR_hooosh</b></p>
+<p align="center"><b>Who's this?</b> — designed &amp; built by <b>MR_hooosh</b></p>

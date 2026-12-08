@@ -37,7 +37,7 @@ await build({
   define: { "process.env.NODE_ENV": '"production"' },
   legalComments: "eof",
   banner: {
-    js: "/* in kie ? — Liquid Glass layer. Built from ui/src/bridge.jsx; do not edit.\n" +
+    js: "/* Who's this? — Liquid Glass layer. Built from ui/src/bridge.jsx; do not edit.\n" +
         "   Includes Glisse (MIT, Kelvin Zhang) and React (MIT, Meta Platforms). */",
   },
   plugins: [exposeHooks],

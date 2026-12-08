@@ -1,4 +1,4 @@
-# in kie ?  —  dependencies
+# Who's this?  —  dependencies
 #
 # Lower bounds are deliberately generous so this installs on more than the Mac
 # it was built on. In particular onnxruntime: releases from 1.20 onward publish

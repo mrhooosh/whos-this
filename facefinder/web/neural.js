@@ -1,4 +1,4 @@
-/* NeuralNet — the neural field for in kie ?  (by MR_hooosh)
+/* NeuralNet — the neural field for Who's this?  (by MR_hooosh)
  *
  * A constellation of hub clusters: bright cores ringed by haloes, each feeding
  * a spray of satellites, with long links stitching the clusters together —

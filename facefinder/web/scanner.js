@@ -1,4 +1,4 @@
-/* FaceScan — the face-scanning sequence for in kie ?  (by MR_hooosh)
+/* FaceScan — the face-scanning sequence for Who's this?  (by MR_hooosh)
  *
  * Runs while the real work happens, in three beats:
  *

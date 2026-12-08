@@ -1,5 +1,5 @@
 #!/bin/bash
-# in kie ? launcher for a terminal (macOS / Linux).
+# Who's this? launcher for a terminal (macOS / Linux).
 # On macOS this simply runs START.command, which does the full setup.
 set -e
 cd "$(dirname "$0")"
@@ -34,7 +34,7 @@ if ! .venv/bin/python -c "import numpy, cv2, onnxruntime, insightface, fastapi" 
 fi
 
 echo ""
-echo "  in kie ?  ->  http://127.0.0.1:$PORT"
+echo "  Who's this?  ->  http://127.0.0.1:$PORT"
 echo "  (first launch downloads the face models, ~280 MB, once)"
 echo "  Press Ctrl+C to stop."
 echo ""
