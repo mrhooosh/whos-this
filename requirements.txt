@@ -1,0 +1,33 @@
+# in kie ?  —  dependencies
+#
+# Lower bounds are deliberately generous so this installs on more than the Mac
+# it was built on. In particular onnxruntime: releases from 1.20 onward publish
+# macOS wheels for Apple Silicon only and need Python 3.10+, so an older Python
+# tops out at 1.19.2. Everything here works from 1.16 up, and pip takes the
+# newest version that fits the machine.
+
+insightface>=0.7.3        # SCRFD detector + ArcFace recogniser (buffalo_l)
+
+# The inference runtime, chosen per platform.
+#
+# On Windows the plain `onnxruntime` wheel is CPU-only. `onnxruntime-directml`
+# adds the DirectML backend, which runs on *any* Direct3D 12 GPU — NVIDIA, AMD
+# or Intel, including laptop integrated graphics — with no CUDA toolkit, no
+# cuDNN and no driver install beyond the one already there. That matters for
+# something people install by double-clicking a file.
+#
+# NVIDIA owners who want CUDA instead can swap in `onnxruntime-gpu`; the app
+# detects and prefers CUDA automatically when it is present.
+onnxruntime-directml>=1.16 ; sys_platform == "win32"
+onnxruntime>=1.16          ; sys_platform != "win32"
+
+opencv-python>=4.8        # image ops, JPEG encode
+numpy>=1.24
+scipy>=1.10               # Delaunay triangulation for the face-scan mesh
+pillow>=10.0              # fast DCT-scaled JPEG decode, EXIF orientation
+pillow-heif>=0.13         # iPhone .HEIC support (optional but recommended)
+rawpy>=0.18               # camera RAW (CR3/NEF/ARW/DNG…) via LibRaw
+
+fastapi>=0.100
+uvicorn[standard]>=0.23
+python-multipart>=0.0.6   # file uploads

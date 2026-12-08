@@ -1,0 +1,10 @@
+# Everything needed to run the test suite. The tests use a stand-in for the
+# face models, so the heavy packages (insightface, onnxruntime) are not needed.
+numpy>=1.24
+opencv-python-headless>=4.8
+pillow>=10.0
+scipy>=1.10
+fastapi>=0.100
+python-multipart>=0.0.6
+httpx>=0.24
+pytest>=7

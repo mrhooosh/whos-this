@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>in kie ? — by MR_hooosh</title>
+<meta name="author" content="MR_hooosh">
+<meta name="description" content="in kie ? — find every photo of one person, by MR_hooosh">
+<link rel="stylesheet" href="/static/styles.css">
+<link rel="icon" href="/static/logo.svg" type="image/svg+xml">
+</head>
+<body>
+<div class="wallpaper" aria-hidden="true"></div>
+
+<!-- ══════════════════════════ icon sprite (Lucide-style, no emoji) ══════ -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></symbol>
+    <symbol id="i-users" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></symbol>
+    <symbol id="i-library" viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></symbol>
+    <symbol id="i-folder" viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></symbol>
+    <symbol id="i-up" viewBox="0 0 24 24"><path d="M12 19V5"/><path d="m5 12 7-7 7 7"/></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v12"/><path d="m7 12 5 5 5-5"/><path d="M5 21h14"/></symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></symbol>
+    <symbol id="i-left" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></symbol>
+    <symbol id="i-right" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="i-scan" viewBox="0 0 24 24"><path d="M3 7V5a2 2 0 0 1 2-2h2"/><path d="M17 3h2a2 2 0 0 1 2 2v2"/><path d="M21 17v2a2 2 0 0 1-2 2h-2"/><path d="M7 21H5a2 2 0 0 1-2-2v-2"/><circle cx="12" cy="12" r="3"/></symbol>
+    <symbol id="i-layers" viewBox="0 0 24 24"><path d="m12 3 9 5-9 5-9-5z"/><path d="m3 14 9 5 9-5"/></symbol>
+    <symbol id="i-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></symbol>
+  </defs>
+</svg>
+
+<!-- ══════════════════════════════════════════════════ top bar ══════════ -->
+<header class="topbar">
+  <a class="brand" href="/" aria-label="in kie ? — by MR_hooosh">
+    <span class="brand-mark" aria-hidden="true">
+      <svg viewBox="0 0 40 40" class="logo-svg">
+        <defs>
+          <linearGradient id="lg" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%"  stop-color="#64D2FF"/>
+            <stop offset="55%" stop-color="#0A84FF"/>
+            <stop offset="100%" stop-color="#5E5CE6"/>
+          </linearGradient>
+        </defs>
+        <circle cx="20" cy="20" r="17" class="lg-ring"/>
+        <circle cx="20" cy="20" r="17" class="lg-scan"/>
+        <g class="lg-net">
+          <path d="M11 25 L20 13 L29 25 M11 25 L29 25 M20 13 L20 25"/>
+          <circle cx="20" cy="13" r="3.1"/>
+          <circle cx="11" cy="25" r="2.6"/>
+          <circle cx="29" cy="25" r="2.6"/>
+        </g>
+      </svg>
+    </span>
+    <span class="brand-text">
+      <span class="brand-name">in kie <em>?</em></span>
+      <span class="brand-by">by MR_hooosh</span>
+    </span>
+  </a>
+
+  <nav class="tabs" role="tablist" aria-label="Sections">
+    <button class="tab active" data-view="search" role="tab" aria-selected="true">
+      <svg class="ico"><use href="#i-search"/></svg><span>Find a person</span>
+    </button>
+    <button class="tab" data-view="people" role="tab" aria-selected="false">
+      <svg class="ico"><use href="#i-users"/></svg><span>People</span>
+    </button>
+    <button class="tab" data-view="sheets" role="tab" aria-selected="false">
+      <svg class="ico"><use href="#i-grid"/></svg><span>Contact sheet</span>
+    </button>
+    <button class="tab" data-view="library" role="tab" aria-selected="false">
+      <svg class="ico"><use href="#i-library"/></svg><span>Library</span>
+    </button>
+  </nav>
+
+  <div class="status" id="status">
+    <span class="dot loading" aria-hidden="true"></span>
+    <span id="statusText">starting…</span>
+  </div>
+</header>
+
+<!-- ═══════════════════════════════════════════════════ SEARCH ══════════ -->
+<main id="view-search" class="view active" role="tabpanel">
+
+  <section class="dropzone" id="dropzone" tabindex="0" role="button"
+           aria-label="Add a photo of the person to search for">
+    <input type="file" id="fileInput" accept="image/*" multiple hidden>
+    <div class="dz-glow" aria-hidden="true"></div>
+    <div class="dz-inner">
+      <div class="dz-icon"><svg class="ico"><use href="#i-scan"/></svg></div>
+      <h2>Who are we looking for?</h2>
+      <p>Drop a photo here, <button class="linkbtn" id="browseBtn">choose a file</button>, or paste with <kbd>⌘V</kbd></p>
+      <small>Add two or three shots of the same person for even better results</small>
+    </div>
+  </section>
+
+  <!-- face scanner: real 106-point landmark trace over the chosen photo -->
+  <section class="scanstage hidden" id="scanStage" aria-live="polite">
+    <div class="scan-frame">
+      <img class="scan-img" alt="" aria-hidden="true">
+      <img class="scan-face" alt="" aria-hidden="true">
+      <svg class="scan-mesh" viewBox="0 0 320 320" aria-hidden="true"></svg>
+      <span class="scan-line" aria-hidden="true"></span>
+      <span class="hud tl" aria-hidden="true"></span><span class="hud tr" aria-hidden="true"></span>
+      <span class="hud bl" aria-hidden="true"></span><span class="hud br" aria-hidden="true"></span>
+    </div>
+    <div class="scan-meta">
+      <span class="scan-status">DETECTING FACE</span>
+      <span class="scan-readout"></span>
+    </div>
+  </section>
+
+  <!-- neural field: hubs are the real folders in the library -->
+  <section class="thinking hidden" id="thinking" aria-live="polite">
+    <div class="think-net" id="thinkNet"></div>
+    <div class="think-label"><span id="thinkText">Reading the face…</span></div>
+    <div class="think-feed">
+      <span class="feed-line" id="feedPath"></span>
+      <span class="feed-line" id="feedCount"></span>
+    </div>
+  </section>
+
+  <!-- shown only when the uploaded photo contains more than one face -->
+  <section id="facePick" class="panel facepick hidden" aria-live="polite">
+    <div class="panel-head">
+      <div>
+        <h3 id="facePickTitle">Which face are you looking for?</h3>
+        <p class="hint" id="facePickHint"></p>
+      </div>
+      <button class="linkbtn" id="facePickCancel">start over</button>
+    </div>
+    <div class="pickgrid" id="pickGrid"></div>
+    <div class="pick-actions" id="pickActions">
+      <button class="btn primary" id="pickGo" disabled>Find this person</button>
+      <button class="btn" id="pickBoth" disabled>Only together</button>
+      <button class="btn" id="pickEither" disabled>All their photos</button>
+      <span class="hint" id="pickNote">Tap a face. Tap a second to search for two people.</span>
+    </div>
+  </section>
+
+  <section id="queryPanel" class="panel hidden">
+    <div class="panel-head">
+      <h3>Searching for</h3>
+      <button class="linkbtn" id="clearQuery">start over</button>
+    </div>
+    <div class="qfaces" id="qfaces"></div>
+    <p class="hint" id="qhint"></p>
+
+    <!-- only meaningful once more than one person is selected -->
+    <div class="modeswitch hidden" id="modeSwitch" role="group" aria-label="How to combine the selected people">
+      <button class="ms-opt" id="modeAll" data-mode="all">Only together</button>
+      <button class="ms-opt" id="modeAny" data-mode="any">All their photos</button>
+    </div>
+
+    <div class="controls">
+      <div class="ctrl">
+        <label for="thr">Match strictness <b id="thrLabel">0.35</b></label>
+        <input type="range" id="thr" min="0.20" max="0.65" step="0.01" value="0.35"
+               aria-describedby="thrScale">
+        <div class="scale" id="thrScale"><span>more photos</span><span>only certain</span></div>
+      </div>
+      <div class="ctrl">
+        <label for="minf">Ignore faces smaller than <b id="minfLabel">off</b></label>
+        <input type="range" id="minf" min="0" max="200" step="10" value="0"
+               aria-describedby="minfScale">
+        <div class="scale" id="minfScale"><span>keep all</span><span>close-ups only</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="resultsHead" class="results-head hidden">
+    <div>
+      <h3 id="resultCount">—</h3>
+      <p class="hint" id="resultMeta"></p>
+    </div>
+    <div class="actions">
+      <button class="btn ghost" id="selectAll">Select all</button>
+      <button class="btn ghost" id="selectNone">Clear</button>
+      <button class="btn" id="sheetFromResults"><svg class="ico"><use href="#i-grid"/></svg>Contact sheet</button>
+      <button class="btn" id="copyBtn"><svg class="ico"><use href="#i-copy"/></svg>Copy to folder…</button>
+      <button class="btn primary" id="zipBtn"><svg class="ico"><use href="#i-download"/></svg>Download ZIP</button>
+    </div>
+  </section>
+
+  <div class="viewopts hidden" id="viewOpts">
+    <label>Order
+      <select id="sortSel" aria-label="Order results">
+        <option value="match">Best match</option>
+        <option value="sharp">Sharpest face first</option>
+        <option value="time">Time taken</option>
+      </select>
+    </label>
+    <label class="check inline"><input type="checkbox" id="burstToggle">
+      Hide bursts — keep the best frame</label>
+    <span class="hint" id="burstNote"></span>
+    <span class="hint" id="blurNote"></span>
+  </div>
+
+  <div class="grid" id="grid"></div>
+  <div class="empty hidden" id="emptyState"></div>
+</main>
+
+<!-- ═══════════════════════════════════════════════════ PEOPLE ══════════ -->
+<main id="view-people" class="view" role="tabpanel">
+  <section class="panel">
+    <div class="panel-head">
+      <h3>Everyone in the library</h3>
+      <button class="btn" id="clusterBtn" title="Group everyone again — names you typed are kept"><svg class="ico"><use href="#i-layers"/></svg>Regroup</button>
+    </div>
+    <p class="hint">Everyone's faces are grouped automatically each time a folder is
+      indexed — so a guest who can't send you a selfie can just point at their own thumbnail.
+      <b>Click a name to rename it</b>; names are kept when the groups are rebuilt.
+      Same person in two groups? Tick both and merge.</p>
+    <button class="btn hidden" id="mergeBtn"></button>
+    <div class="think-net small hidden" id="clusterNet"></div>
+    <div id="clusterMsg" class="hint"></div>
+
+    <div class="people-export">
+      <button class="btn" id="exportPeople">
+        <svg class="ico"><use href="#i-folder"/></svg>Export every person into their own folder
+      </button>
+      <span class="hint" id="exportHint">Writes to <code>persons/</code> next to the app.</span>
+    </div>
+    <div class="people-export">
+      <button class="btn" id="xmpBtn">
+        <svg class="ico"><use href="#i-layers"/></svg>Write names as Lightroom keywords
+      </button>
+      <button class="btn ghost" id="csvBtn">
+        <svg class="ico"><use href="#i-download"/></svg>Download people.csv
+      </button>
+      <span class="hint">Only named people are exported. Photos are never modified.</span>
+    </div>
+    <div id="exportProgress" class="progress hidden">
+      <div class="bar"><div class="fill" id="exportFill"></div></div>
+      <div class="prow"><span id="exportText">—</span></div>
+      <div class="hint mono" id="exportDest"></div>
+    </div>
+  </section>
+  <div class="people" id="peopleGrid"></div>
+</main>
+
+<!-- ═══════════════════════════════════════════ CONTACT SHEET ══════════ -->
+<main id="view-sheets" class="view" role="tabpanel">
+  <section class="panel">
+    <h3>Contact sheet</h3>
+    <p class="hint">Lays a folder of photos out in a grid with a watermark and the
+      filename under each frame — printed large enough that a client can zoom right
+      in, pick their shots, and send you the filenames.</p>
+
+    <div class="folder-row">
+      <button class="btn choose" id="sheetPick">
+        <svg class="ico"><use href="#i-folder"/></svg>Choose folder…
+      </button>
+      <input type="text" id="sheetFolder" placeholder="…or paste a path here"
+             spellcheck="false" aria-label="Folder of photos">
+    </div>
+    <div id="sheetBrowser" class="browser hidden"></div>
+
+    <div class="sheet-opts">
+      <label>Watermark
+        <input type="text" id="wmText" value="TEST" spellcheck="false" maxlength="24">
+      </label>
+      <label><span>Heading <span class="opt">· optional</span></span>
+        <input type="text" id="sheetTitle" placeholder="Event name" maxlength="70">
+      </label>
+      <label>Across
+        <select id="sheetCols">
+          <option>3</option><option selected>4</option><option>5</option><option>6</option>
+        </select>
+      </label>
+      <label>Down
+        <select id="sheetRows">
+          <option>3</option><option>4</option><option selected>5</option><option>6</option><option>7</option>
+        </select>
+      </label>
+      <label>Page
+        <select id="sheetPage">
+          <option value="a4" selected>A4</option>
+          <option value="letter">Letter</option>
+          <option value="a3">A3</option>
+          <option value="tabloid">Tabloid</option>
+        </select>
+      </label>
+      <label>Detail
+        <select id="sheetDpi">
+          <option value="300">300 dpi · smaller file</option>
+          <option value="400" selected>400 dpi · zoomable</option>
+          <option value="500">500 dpi · maximum</option>
+        </select>
+      </label>
+      <label>Output
+        <select id="sheetFormat">
+          <option value="jpg" selected>JPG — one per page</option>
+          <option value="pdf">PDF — single file</option>
+        </select>
+      </label>
+      <label id="splitWrap" class="hidden">Split
+        <select id="sheetSplit">
+          <option value="0" selected>one PDF</option>
+          <option value="25">every 25 pages</option>
+          <option value="50">every 50 pages</option>
+        </select>
+      </label>
+      <label class="check inline"><input type="checkbox" id="sheetRecursive" checked> include subfolders</label>
+    </div>
+
+    <div class="sheet-actions">
+      <button class="btn primary" id="sheetGo"><svg class="ico"><use href="#i-grid"/></svg>Build contact sheet</button>
+      <span class="hint" id="sheetHint"></span>
+    </div>
+
+    <div id="sheetProgress" class="progress hidden">
+      <div class="bar"><div class="fill" id="sheetFill"></div></div>
+      <div class="prow"><span id="sheetText">—</span></div>
+    </div>
+
+    <div id="sheetDone" class="sheet-done hidden">
+      <div class="sheet-done-head">
+        <span id="sheetSummary"></span>
+        <a class="btn primary small" id="sheetZip" href="/api/sheet/zip" download>
+          <svg class="ico"><use href="#i-download"/></svg>Download all pages
+        </a>
+      </div>
+      <div id="sheetPages" class="sheet-pages"></div>
+    </div>
+    <div id="sheetFiles" class="sheet-files"></div>
+  </section>
+</main>
+
+<!-- ══════════════════════════════════════════════════ LIBRARY ══════════ -->
+<main id="view-library" class="view" role="tabpanel">
+  <section class="panel">
+    <h3>Photo folders</h3>
+    <p class="hint">Point <b>in kie ?</b> at your event folders. Everything stays on this
+      machine — no uploads, no internet.</p>
+
+    <div class="folder-drop" id="folderDrop">
+      <div class="dz-glow"></div>
+      <div class="fd-inner">
+        <div class="dz-icon"><svg class="ico"><use href="#i-folder"/></svg></div>
+        <p class="fd-title" id="folderDropTitle">Drag event folders here</p>
+        <small>from Finder or File Explorer — as many as you like</small>
+        <div class="folder-row">
+          <button class="btn choose" id="pickBtn">
+            <svg class="ico"><use href="#i-folder"/></svg>Add folder…
+          </button>
+          <input type="text" id="folderInput" placeholder="…or paste a path and press Enter"
+                 spellcheck="false" aria-label="Folder to index">
+          <button class="btn primary" id="indexBtn">Index</button>
+        </div>
+      </div>
+    </div>
+    <div class="locate-pick hidden" id="locatePick" role="dialog" aria-label="Which folder?"></div>
+    <p class="hint folder-hint">Everything inside is included — every subfolder,
+      however deep. Add as many folders as you like; they're indexed together.</p>
+
+    <div class="folder-list" id="folderList"></div>
+
+    <label class="check"><input type="checkbox" id="rescan"> Re-process files that are already indexed</label>
+    <label class="check"><input type="checkbox" id="watchToggle">
+      Watch these folders — new photos are indexed automatically while the app is open</label>
+
+    <div id="browser" class="browser hidden"></div>
+
+    <div id="progressBox" class="progress hidden">
+      <div class="think-net" id="indexNet"></div>
+      <div class="bar"><div class="fill" id="progFill"></div></div>
+      <div class="prow">
+        <span id="progText">—</span>
+        <button class="linkbtn" id="cancelIndex">cancel</button>
+      </div>
+      <div class="hint mono" id="progCurrent"></div>
+    </div>
+
+    <div class="statgrid" id="statGrid"></div>
+  </section>
+
+  <section class="panel">
+    <div class="panel-head">
+      <h3>System check</h3>
+      <button class="btn" id="doctorBtn"><svg class="ico"><use href="#i-scan"/></svg>Run system check</button>
+    </div>
+    <p class="hint">Slow, or something not working? This shows whether your graphics card
+      is in use, which Python and packages are installed, and how to fix what isn't right.</p>
+    <div class="doctor hidden" id="doctorOut"></div>
+  </section>
+</main>
+
+<!-- ═════════════════════════════════════════════════ LIGHTBOX ══════════ -->
+<div class="lightbox hidden" id="lightbox" role="dialog" aria-modal="true" aria-label="Photo viewer">
+  <button class="lb-close" id="lbClose" aria-label="Close"><svg class="ico"><use href="#i-x"/></svg></button>
+  <button class="lb-nav prev" id="lbPrev" aria-label="Previous photo"><svg class="ico"><use href="#i-left"/></svg></button>
+  <img id="lbImg" alt="" data-glisse-backdrop>
+  <button class="lb-nav next" id="lbNext" aria-label="Next photo"><svg class="ico"><use href="#i-right"/></svg></button>
+  <div class="lb-bar">
+    <span id="lbCaption"></span>
+    <a id="lbDownload" class="btn ghost small" download>
+      <svg class="ico"><use href="#i-download"/></svg>Download original
+    </a>
+  </div>
+</div>
+
+<div class="toast hidden" id="toast" role="status" aria-live="polite"></div>
+
+<footer class="footer">
+  <span><b>in kie ?</b> — face search that runs entirely on your machine</span>
+  <span class="sig">designed &amp; built by <b>MR_hooosh</b></span>
+</footer>
+
+<script src="/static/neural.js"></script>
+<script src="/static/scanner.js"></script>
+<script src="/static/glass.js"></script>
+<script src="/static/app.js"></script>
+</body>
+</html>

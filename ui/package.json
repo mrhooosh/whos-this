@@ -1,0 +1,15 @@
+{
+  "name": "in-kie-ui",
+  "private": true,
+  "description": "Builds facefinder/web/glass.js — Glisse (Liquid Glass) for the plain-JS web UI. End users never need this: the built file is committed.",
+  "type": "module",
+  "scripts": {
+    "build": "node build.mjs"
+  },
+  "devDependencies": {
+    "esbuild": "^0.25.0",
+    "glisse": "1.0.2",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0"
+  }
+}

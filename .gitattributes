@@ -1,0 +1,6 @@
+# cmd.exe mis-parses LF-only batch files, so START.bat must keep CRLF
+# on every checkout. Shell scripts must keep LF or bash chokes on \r.
+*.bat      text eol=crlf
+*.command  text eol=lf
+*.sh       text eol=lf
+*.py       text eol=lf

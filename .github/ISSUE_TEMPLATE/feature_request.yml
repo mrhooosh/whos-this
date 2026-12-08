@@ -1,0 +1,21 @@
+name: Feature request
+description: An idea that would make this more useful for you
+labels: [enhancement]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: What are you trying to do?
+      description: Describe the situation — e.g. "after a wedding I need to send each guest their photos".
+    validations:
+      required: true
+  - type: textarea
+    id: idea
+    attributes:
+      label: What would help?
+  - type: dropdown
+    id: os
+    attributes:
+      label: Your system
+      options: [Windows, macOS, Linux]
+      multiple: true

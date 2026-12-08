@@ -1,0 +1,38 @@
+name: Bug report
+description: Something is broken, slow, or doesn't start
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting! Please **don't attach photos of real people** — describe the photos instead.
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: What did you do, what did you expect, what happened instead?
+    validations:
+      required: true
+  - type: textarea
+    id: doctor
+    attributes:
+      label: System check
+      description: |
+        In the app: **Library → Run system check → Copy report**, and paste it here.
+        Or in a terminal in the app folder: `.venv/bin/python ff.py doctor` (Windows: `.venv\Scripts\python ff.py doctor`).
+      render: text
+    validations:
+      required: true
+  - type: textarea
+    id: speed
+    attributes:
+      label: If it's slow
+      description: |
+        Paste the output of `ff.py bench <your photo folder>` — it times each step on 40 photos and says which one is the bottleneck.
+      render: text
+  - type: textarea
+    id: log
+    attributes:
+      label: Error messages
+      description: Anything red in the START window or the terminal.
+      render: text
